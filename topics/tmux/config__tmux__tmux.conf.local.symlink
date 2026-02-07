@@ -378,6 +378,8 @@ set -g mouse on
 
 set -g activity-action none
 
+set -g remain-on-exit on
+
 
 # -- tpm -----------------------------------------------------------------------
 
