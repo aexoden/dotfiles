@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+""""A wrapper around `ssh-import-id` that filters out "Already authorized" messages."""
+
+import subprocess
+import sys
+
+def main() -> None:
+    args = ["ssh-import-id"] + sys.argv[1:]
+
+    try:
+        result = subprocess.run(args, check=True, capture_output=True)
+    except subprocess.CalledProcessError as e:
+        print(f"Error: {e.stderr.decode()}", file=sys.stderr)
+        sys.exit(e.returncode)
+
+    if result.stderr:
+        for line in result.stderr.decode().splitlines():
+            if "Already authorized" in line:
+                continue
+
+            if "SSH keys [Authorized]" in line:
+                continue
+
+            print(line)
+
+if __name__ == "__main__":
+    main()
