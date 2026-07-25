@@ -52,6 +52,7 @@
     direnv                  # direnv status (https://direnv.net/)
     asdf                    # asdf version manager (https://github.com/asdf-vm/asdf)
     virtualenv              # python virtual environment (https://docs.python.org/3/library/venv.html)
+    flox
     anaconda                # conda environment (https://conda.io/)
     pyenv                   # python environment (https://github.com/pyenv/pyenv)
     goenv                   # go environment (https://github.com/syndbg/goenv)
@@ -1838,3 +1839,22 @@ typeset -g POWERLEVEL9K_CONFIG_FILE=${${(%):-%x}:a}
 
 (( ${#p10k_config_opts} )) && setopt ${p10k_config_opts[@]}
 'builtin' 'unset' 'p10k_config_opts'
+
+##########[ flox: flox environment (https://flox.dev) ]##########
+typeset -g POWERLEVEL9K_FLOX_FOREGROUND=141
+# typeset -g POWERLEVEL9K_FLOX_BACKGROUND=
+# Icon: use '\uf487 ' for package icon (Nerd Font), or 'flox' for text
+typeset -g POWERLEVEL9K_FLOX_VISUAL_IDENTIFIER_EXPANSION=$'\uf487 '
+
+function prompt_flox() {
+  [[ -n $FLOX_PROMPT_ENVIRONMENTS ]] || return
+  _p9k_prompt_segment "$0" blue "$_p9k_color1" '' 0 '' "${FLOX_ENV_DESCRIPTION//\%/%%}"
+}
+
+function _p9k_prompt_flox_init() {
+  typeset -g "_p9k__segment_cond_${_p9k__prompt_side}[_p9k__segment_index]"='$FLOX_ENV_DESCRIPTION'
+}
+
+function instant_prompt_flox() {
+  _p9k_prompt_segment prompt_flox blue "$_p9k_color1" '' 1 '$FLOX_ENV_DESCRIPTION' '${FLOX_ENV_DESCRIPTION//\%/%%}'
+}
