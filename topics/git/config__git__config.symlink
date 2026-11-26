@@ -2,6 +2,7 @@
 	editor = vim
 [diff]
 	algorithm = histogram
+	tool = meld
 [include]
         path = ~/.config/git/config.local
 [init]
