@@ -2,4 +2,4 @@
 
 loginctl lock-session
 sleep 10
-xset dpms force off
+kscreen-doctor --dpms off
